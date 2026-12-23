@@ -1,0 +1,125 @@
+.background {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  background: #0f172a;
+}
+
+.background span {
+  position: absolute;
+  bottom: -20px;
+  border-radius: 50%;
+  background: #fff;
+  animation: float linear infinite;
+  filter: blur(1px);
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-110vh) translateX(60px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    scroll-snap-type: y mandatory;
+    overflow-y: scroll;
+    height: 100vh;
+}
+
+section {
+    min-height: 100vh;
+    scroll-snap-align: start;
+    
+    display: flex;
+    align-items: center;
+}
+
+
+*, 
+*::before, 
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  min-width: 320px;
+  margin: 0;
+  overflow-x: clip;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+section,
+header,
+footer,
+main,
+article,
+aside,
+div {
+  min-width: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+span,
+a,
+li,
+dd,
+dt {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+img,
+video,
+svg {
+  max-width: 100%;
+}
+
+@media (max-width: 550px) {
+  h1 {
+    font-size: clamp(2rem, 9vw, 2.8rem);
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
+    letter-spacing: -0.04em;
+  }
+
+  p {
+    font-size: 0.88rem;
+    line-height: 1.75;
+  }
+}
