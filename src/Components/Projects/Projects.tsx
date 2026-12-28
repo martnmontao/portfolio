@@ -6,10 +6,22 @@ const projects = [
   {
     title: "Lexora",
     description:
-      "Plataforma de asistencia legal impulsada por inteligencia artificial, orientada a facilitar la elaboración y consulta de documentos jurídicos. Incluye desarrollo backend, autenticación, gestión de usuarios e integración con bases de datos y fuentes de información jurídica.",
+      "Plataforma de asistencia legal impulsada por inteligencia artificial, orientada a optimizar la elaboración, análisis y consulta de documentos jurídicos. Participación en el desarrollo backend, implementación de autenticación y gestión de usuarios, e integración con bases de datos y fuentes de información jurídica. Proyecto desarrollado en un equipo de 4 integrantes.",
     image: "/projects/lexora.png",
-    technologies: ["Node.js", "TypeScript", "PostgreSQL", "JWT", "AI Integration"],
-    github: "#",
+    technologies: [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Node.js",
+    "Tailwind CSS",
+    "PostgreSQL",
+    "Supabase",
+    "TypeORM",
+    "JWT",
+    "Groq AI",
+    "Cloudflare R2"
+  ],
+    github: "https://github.com/FValentino/lexora-front.git",
     demo: "#",
     status: "En desarrollo",
   },
@@ -18,13 +30,13 @@ const projects = [
     description:
       "Aplicación web de reservas de vuelos que permitirá consultar opciones disponibles y gestionar reservas. Contempla la integración de un asistente de inteligencia artificial para brindar soporte a los usuarios y una pasarela de pagos para procesar transacciones.",
     image: "/projects/boardly.png",
-    technologies: ["React", "TypeScript", "Node.js", "AI Integration", "Payment Gateway"],
+    technologies: ["React", "TypeScript", "Node.js", "AI Integration", "Stripe"],
     github: "https://github.com/martnmontao/prueba-prompt-pct",
     demo: "#",
     status: "En desarrollo",
   },
   {
-    title: "Fintech Platform",
+    title: "FinConnect",
     description:
       "Plataforma de servicios financieros orientada a conectar usuarios con profesionales de asesoramiento. Contempla un asistente de inteligencia artificial para consultas y orientación financiera, integración de pasarela de pagos mediante Stripe y videollamadas para facilitar las sesiones de asesoramiento.",
     image: "/projects/fintech.png",
@@ -83,9 +95,7 @@ function Projects() {
                 </ul>
 
                 <div className="project-buttons">
-                  <a href={project.demo} target="_blank" rel="noreferrer">
-                    Ver demo <span>↗</span>
-                  </a>
+
                   <a href={project.github} target="_blank" rel="noreferrer">
                     Ver código <span>↗</span>
                   </a>

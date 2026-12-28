@@ -1,9 +1,9 @@
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import "./Header.css";
 
 const LINKS = [
-  { id: "inicio", label: "Inicio" },
+  { id: "sobre-mi", label: "Sobre mí" },
   { id: "proyectos", label: "Proyectos" },
   { id: "tecnologias", label: "Tecnologías" },
   { id: "contacto", label: "Contacto" },
@@ -11,41 +11,11 @@ const LINKS = [
 
 function Header() {
   const [isOpen, setIsOpen] = useState(false);
-  const [active, setActive] = useState("inicio");
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: "-40% 0px -55% 0px" }
-    );
-
-    LINKS.forEach(({ id }) => {
-      const section = document.getElementById(id);
-      if (section) observer.observe(section);
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsOpen(false);
-    };
-
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [isOpen]);
 
   return (
     <header className="header">
       <nav className="nav" aria-label="Principal">
-        <a className="brand" href="#inicio" onClick={() => setIsOpen(false)}>
+        <a className="brand" href="#sobre-mi" onClick={() => setIsOpen(false)}>
           Martín Montaño<span>.</span>
         </a>
 
@@ -66,7 +36,6 @@ function Header() {
             <li key={id}>
               <a
                 href={`#${id}`}
-                aria-current={active === id ? "location" : undefined}
                 onClick={() => setIsOpen(false)}
               >
                 {label}

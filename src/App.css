@@ -1,3 +1,4 @@
+
 .background {
   position: fixed;
   inset: 0;
@@ -8,11 +9,14 @@
 
 .background span {
   position: absolute;
-  bottom: -20px;
-  border-radius: 50%;
-  background: #fff;
+  bottom: -30px;
+  color: #dbd0fd;
+  font-family: monospace;
+  font-weight: 600;
+  white-space: nowrap;
   animation: float linear infinite;
-  filter: blur(1px);
+  user-select: none;
+ 
 }
 
 @keyframes float {
@@ -22,36 +26,34 @@
   }
 
   15% {
-    opacity: 1;
+    opacity: 0.5;
   }
 
   100% {
-    transform: translateY(-110vh) translateX(60px) scale(1.5);
+    transform: translateY(-110vh) translateX(60px) scale(1.2);
     opacity: 0;
   }
 }
 
 html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
 }
 
 body {
-    scroll-snap-type: y mandatory;
-    overflow-y: scroll;
-    height: 100vh;
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+  height: 100vh;
 }
 
 section {
-    min-height: 100vh;
-    scroll-snap-align: start;
-    
-    display: flex;
-    align-items: center;
+  min-height: 100vh;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
 }
 
-
-*, 
-*::before, 
+*,
+*::before,
 *::after {
   box-sizing: border-box;
 }
