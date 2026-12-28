@@ -1,7 +1,7 @@
 
 import { motion, MotionConfig } from "motion/react";
 import "./AboutMe.css";
-const profileImg = "../../public/img-me.jpg"
+const profileImg = "/img-me.jpg"
 const INFO = [
   {
     title: "Ubicación",
