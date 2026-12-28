@@ -10,6 +10,9 @@
   margin: 0 auto;
   padding: clamp(90px, 10vw, 140px) clamp(20px, 8%, 110px);
   overflow: hidden;
+
+  
+
 }
 
 .about::before {
@@ -173,6 +176,7 @@
 
 @media (max-width: 1050px) {
   .about {
+    
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     gap: 40px;
     padding: 110px 6%;
@@ -192,6 +196,7 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 65px;
     padding: 100px 7%;
+    
   }
 
   .about::before {
@@ -221,6 +226,7 @@
 
 @media (max-width: 550px) {
   .about {
+    margin-top: 42px;
     gap: 50px;
     padding: 85px 6%;
   }
@@ -279,6 +285,7 @@
 
 @media (max-width: 360px) {
   .about {
+   
     padding-right: 20px;
     padding-left: 20px;
   }
