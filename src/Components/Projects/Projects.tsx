@@ -3,17 +3,19 @@ import { useState } from "react";
 import { motion, MotionConfig } from "motion/react";
 import "./Projects.css";
 
+const BASE_URL = import.meta.env.BASE_URL;
+
 const projects = [
   {
     title: "Lexora",
     description:
       "Plataforma de asistencia legal impulsada por inteligencia artificial, orientada a optimizar la elaboración, análisis y consulta de documentos jurídicos. Participación en el desarrollo backend, implementación de autenticación y gestión de usuarios, e integración con bases de datos y fuentes de información jurídica. Proyecto desarrollado en un equipo de 4 integrantes.",
     images: [
-      "/projects/lexora-1.jpeg",
-      "/projects/lexora-2.jpeg",
-      "/projects/lexora-3.jpeg",
-      "/projects/lexora-4.jpeg",
-      "/projects/lexora-5.jpeg",
+      `${BASE_URL}projects/lexora-1.jpeg`,
+      `${BASE_URL}projects/lexora-2.jpeg`,
+      `${BASE_URL}projects/lexora-3.jpeg`,
+      `${BASE_URL}projects/lexora-4.jpeg`,
+      `${BASE_URL}projects/lexora-5.jpeg`,
     ],
     technologies: [
       "Next.js",
