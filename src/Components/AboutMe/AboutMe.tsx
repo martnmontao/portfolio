@@ -36,7 +36,7 @@ function AboutMe() {
     <MotionConfig reducedMotion="user">
       <section className="about" id="sobre-mi">
         <div className="about-image">
-          { <img src="/img-me.jpg" alt="Martín Montaño" />}
+          <img src={`${import.meta.env.BASE_URL}img-me.jpg`} alt="Foto Martín Montaño" />
 
         </div>
 
