@@ -30,7 +30,7 @@ function AboutMe() {
       <section className="about" id="sobre-mi">
         <div className="about-image">
           <img
-            src={`${import.meta.env.BASE_URL}img-me.jpg`}
+            src={`${import.meta.env.BASE_URL}img-me.png`}
             alt={t.about.imageAlt}
           />
         </div>
