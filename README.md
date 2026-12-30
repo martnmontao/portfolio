@@ -1,77 +1,47 @@
-# React + TypeScript + Vite
+# Martín Montaño | Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Welcome to my personal portfolio! 👋
 
-Currently, two official plugins are available:
+I'm a **University Technician in Programming** and a **Computer Engineering student at UNDAV**, currently working as an Assistant Lecturer at UTN FRA.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+I'm passionate about software development, Artificial Intelligence and technology. I enjoy learning new tools, solving problems and building solutions that make a difference.
 
-## React Compiler
+## 🚀 About Me
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- 🎓 University Technician in Programming – UTN FRA.
+- 💻 Computer Engineering student – UNDAV.
+- 👨‍🏫 Assistant Lecturer at UTN FRA, teaching Programming I and III.
+- 🌎 Participant in the *Step into the Future* program by Fundación Pescar and JPMorganChase.
+- 🔍 Interested in Full Stack Development, Artificial Intelligence and Data Analysis.
 
-Note: This will impact Vite dev & build performances.
+## 🛠️ Technologies
 
-## Expanding the ESLint configuration
+- **Frontend:** HTML, CSS, JavaScript, TypeScript, React.
+- **Backend:** Node.js, Express.
+- **Databases:** PostgreSQL, MySQL, Supabase.
+- **Tools:** Git, GitHub, Postman.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## ✨ About This Portfolio
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+This portfolio was built to showcase my projects, technical skills, education and experience.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+**Features:**
+- Responsive design.
+- Spanish and English language support.
+- Interactive animations.
+- Project showcase with image galleries.
+- Direct links to my GitHub and LinkedIn profiles.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🌐 Live Demo
 
-```
+[Visit my Portfolio](https://martnmontao.github.io/portfolio/)
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 📬 Contact
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- **GitHub:** [@martnmontao](https://github.com/martnmontao)
+- **LinkedIn:** [Martín Montaño](https://linkedin.com/in/martinmontanodev/)
+- **Email:** martinmontano455@gmail.com
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
 
-```
+⭐ Thanks for visiting my portfolio!
