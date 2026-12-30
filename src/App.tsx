@@ -31,9 +31,9 @@ function App() {
 
       <Header />
       <AboutMe />
-      <Education />
       <Projects />
       <Technologies />
+      <Education />
       <Contact />
     </>
   )
