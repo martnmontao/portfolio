@@ -1,5 +1,4 @@
 
-export type ProjectStatus = "development";
 
 export const translations = {
   es: {
@@ -62,7 +61,7 @@ export const translations = {
       demo: "Demo",
       status: {
         development: "En desarrollo",
-      } satisfies Record<ProjectStatus, string>,
+      },
       items: {
         lexora: {
           description:
@@ -203,7 +202,7 @@ export const translations = {
       demo: "Demo",
       status: {
         development: "In development",
-      } satisfies Record<ProjectStatus, string>,
+      },
       items: {
         lexora: {
           description:
