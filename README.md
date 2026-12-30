@@ -11,7 +11,7 @@ I'm passionate about software development, Artificial Intelligence and technolog
 - 🎓 University Technician in Programming – UTN FRA.
 - 💻 Computer Engineering student – UNDAV.
 - 👨‍🏫 Assistant Lecturer at UTN FRA, teaching Programming I and III.
-- 🌎 Participant in the *Step into the Future* program by Fundación Pescar and JPMorganChase.
+- 🌎 Participant in the *Design Your Future* program by Fundación Pescar and JPMorganChase.
 - 🔍 Interested in Full Stack Development, Artificial Intelligence and Data Analysis.
 
 ## 🛠️ Technologies
