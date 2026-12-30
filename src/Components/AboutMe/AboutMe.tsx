@@ -1,43 +1,38 @@
 
 import { motion, MotionConfig } from "motion/react";
+import { useLanguage } from "../../context/LanguageContext";
 import "./AboutMe.css";
 
-const INFO = [
-  {
-    title: "Ubicación",
-    items: ["CABA, Buenos Aires, Argentina"],
-  },
-  {
-    title: "Formación",
-    items: [
-      "Técnico Universitario en Programación",
-      "Ingeniería en Informática (en curso)",
-    ],
-  },
-  {
-    title: "Experiencia",
-    items: [
-      "Profesor Auxiliar JTP - UTN FRA",
-      "Programación I y III",
-    ],
-  },
-  {
-    title: "Orientación",
-    items: [
-      "Desarrollo Full Stack",
-      "Inteligencia Artificial",
-      "Análisis de datos",
-    ],
-  },
-];
-
 function AboutMe() {
+  const { t } = useLanguage();
+
+  const INFO = [
+    {
+      title: t.about.info.location.title,
+      items: t.about.info.location.items,
+    },
+    {
+      title: t.about.info.education.title,
+      items: t.about.info.education.items,
+    },
+    {
+      title: t.about.info.experience.title,
+      items: t.about.info.experience.items,
+    },
+    {
+      title: t.about.info.orientation.title,
+      items: t.about.info.orientation.items,
+    },
+  ];
+
   return (
     <MotionConfig reducedMotion="user">
       <section className="about" id="sobre-mi">
         <div className="about-image">
-          <img src={`${import.meta.env.BASE_URL}img-me.jpg`} alt="Foto Martín Montaño" />
-
+          <img
+            src={`${import.meta.env.BASE_URL}img-me.jpg`}
+            alt={t.about.imageAlt}
+          />
         </div>
 
         <motion.div
@@ -47,25 +42,15 @@ function AboutMe() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true, amount: 0.3 }}
         >
-          <span className="section-subtitle">Sobre mí</span>
+          <span className="section-subtitle">
+            {t.about.subtitle}
+          </span>
 
-          <h2>Hola, soy Martín Montaño</h2>
+          <h2>{t.about.title}</h2>
 
-          <p>
-            Soy Técnico Universitario en Programación y estudiante
-            de Ingeniería en Informática en la UNDAV. Actualmente me
-            desempeño como Profesor Auxiliar JTP en la UTN FRA,
-            participando en el dictado de las asignaturas
-            Programación I y III.
-          </p>
+          <p>{t.about.description1}</p>
 
-          <p>
-            Me interesa el desarrollo Full Stack, la Inteligencia
-            Artificial y el análisis de datos. Disfruto aprender
-            nuevas tecnologías, resolver problemas y desarrollar
-            soluciones de software, combinando fundamentos de
-            programación con aprendizaje continuo.
-          </p>
+          <p>{t.about.description2}</p>
 
           <dl className="about-info">
             {INFO.map(({ title, items }) => (

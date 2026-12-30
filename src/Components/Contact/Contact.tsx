@@ -1,8 +1,12 @@
+
 import { motion, MotionConfig } from "motion/react";
+import { useLanguage } from "../../context/LanguageContext";
 import { FaEnvelope, FaGithub, FaLinkedinIn } from "react-icons/fa";
 import "./Contact.css";
 
 function Contact() {
+  const { t } = useLanguage();
+
   return (
     <MotionConfig reducedMotion="user">
       <section className="contact-section" id="contact">
@@ -13,15 +17,13 @@ function Contact() {
           transition={{ duration: 0.7 }}
           viewport={{ once: true }}
         >
-          <span className="section-subtitle">Contacto</span>
+          <span className="section-subtitle">
+            {t.contact.subtitle}
+          </span>
 
-          <h2>¿Trabajamos juntos?</h2>
+          <h2>{t.contact.title}</h2>
 
-          <p>
-            Estoy abierto a nuevas oportunidades, proyectos y colaboraciones.
-            Si tenés una propuesta o simplemente querés ponerte en contacto,
-            no dudes en escribirme.
-          </p>
+          <p>{t.contact.description}</p>
 
           <div className="contact-links">
             <a href="mailto:martinmontano455@gmail.com">
@@ -54,7 +56,7 @@ function Contact() {
             whileHover={{ y: -3 }}
             whileTap={{ scale: 0.97 }}
           >
-            Enviar un mensaje
+            {t.contact.button}
           </motion.a>
         </motion.div>
       </section>

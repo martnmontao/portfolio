@@ -1,46 +1,11 @@
 
 import { motion } from "motion/react";
+import { useLanguage } from "../../context/LanguageContext";
 import "./Education.css";
 
-const education = [
-  {
-    year: "2026 - Actualidad",
-    title: "Diseña tu futuro",
-    place: "Fundación Pescar + JPMorganChase",
-    description:
-      "Programa de formación de seis meses orientado al desarrollo de habilidades en Inteligencia Artificial y Automatización, Desarrollo Web, Datos y APIs y Productos Digitales.",
-  },
-  {
-    year: "2026 - Actualidad",
-    title: "Profesor Auxiliar JTP",
-    place: "UTN Facultad Regional Avellaneda",
-    description:
-      "Profesor auxiliar en Programación I y Programación III, colaborando en clases teóricas y prácticas de programación y desarrollo web full stack.",
-  },
-  {
-    year: "2026 - Actualidad",
-    title: "Ingeniería en Informática",
-    place: "Universidad Nacional de Avellaneda",
-    description:
-      "Profundizando conocimientos en ingeniería de software, arquitectura y tecnologías modernas.",
-  },
-  {
-    year: "2025 - Actualidad",
-    title: "Desarrollador Web",
-    place: "Freelance / Proyectos Personales",
-    description:
-      "Desarrollo de aplicaciones web utilizando React, TypeScript, Node.js y otras tecnologías modernas, creando proyectos personales y académicos.",
-  },
-  {
-    year: "2023 - 2025",
-    title: "Tecnicatura Universitaria en Programación",
-    place: "UTN Facultad Regional Avellaneda",
-    description:
-      "Formación enfocada en programación, estructuras de datos, bases de datos y desarrollo de software.",
-  },
-];
-
 function Education() {
+  const { t } = useLanguage();
+
   return (
     <section className="education-section" id="education">
       <motion.div
@@ -57,7 +22,7 @@ function Education() {
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
         >
-          Formación y experiencia
+          {t.education.subtitle}
         </motion.span>
 
         <motion.h2
@@ -66,11 +31,11 @@ function Education() {
           transition={{ duration: 0.7, delay: 0.15 }}
           viewport={{ once: true }}
         >
-          Mi recorrido
+          {t.education.title}
         </motion.h2>
 
         <div className="timeline">
-          {education.map((item, index) => (
+          {t.education.items.map((item, index) => (
             <motion.div
               className="timeline-item"
               key={item.title}

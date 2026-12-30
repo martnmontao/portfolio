@@ -1,4 +1,6 @@
+
 import { motion, MotionConfig } from "motion/react";
+import { useLanguage } from "../../context/LanguageContext";
 import "./Technologies.css";
 
 import {
@@ -26,7 +28,7 @@ import {
 
 const categories = [
   {
-    title: "Frontend",
+    key: "frontend",
     technologies: [
       { name: "HTML5", icon: <FaHtml5 /> },
       { name: "CSS3", icon: <FaCss3Alt /> },
@@ -37,7 +39,7 @@ const categories = [
     ],
   },
   {
-    title: "Backend",
+    key: "backend",
     technologies: [
       { name: "Node.js", icon: <FaNodeJs /> },
       { name: "Express", icon: <SiExpress /> },
@@ -46,7 +48,7 @@ const categories = [
     ],
   },
   {
-    title: "Bases de datos",
+    key: "databases",
     technologies: [
       { name: "PostgreSQL", icon: <SiPostgresql /> },
       { name: "MySQL", icon: <SiMysql /> },
@@ -55,7 +57,7 @@ const categories = [
     ],
   },
   {
-    title: "Herramientas y datos",
+    key: "tools",
     technologies: [
       { name: "Git", icon: <FaGitAlt /> },
       { name: "Postman", icon: <SiPostman /> },
@@ -65,6 +67,8 @@ const categories = [
 ];
 
 function Technologies() {
+  const { t } = useLanguage();
+
   return (
     <MotionConfig reducedMotion="user">
       <section className="technologies-section" id="tecnologias">
@@ -75,12 +79,12 @@ function Technologies() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <span className="section-subtitle">Stack tecnológico / 04</span>
-          <h2>Herramientas con las que trabajo</h2>
+          <span className="section-subtitle">
+            {t.technologies.subtitle}
+          </span>
+          <h2>{t.technologies.title}</h2>
           <p className="technologies-description">
-            Tecnologías y herramientas que utilizo para desarrollar
-            aplicaciones, construir APIs, gestionar datos y crear
-            soluciones de software.
+            {t.technologies.description}
           </p>
         </motion.div>
 
@@ -88,7 +92,7 @@ function Technologies() {
           {categories.map((category, index) => (
             <motion.div
               className="technology-category"
-              key={category.title}
+              key={category.key}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -96,7 +100,9 @@ function Technologies() {
             >
               <h3 className="category-title">
                 <span>0{index + 1}</span>
-                {category.title}
+                {t.technologies.categories[
+                  category.key as keyof typeof t.technologies.categories
+                ]}
               </h3>
 
               <div className="technologies-grid">
