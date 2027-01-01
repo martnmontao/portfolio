@@ -158,7 +158,7 @@ export const translations = {
       title: "Hello, I'm Martín Montaño",
       imageAlt: "Photo of Martín Montaño",
       description1:
-        "I hold a University Technician degree in Programming and I am currently studying Computer Engineering at UNDAV. I also work as an Assistant Lecturer (JTP) at UTN FRA, teaching Programming I and III.",
+        "I hold a University Technician degree in Programming and I am currently studying Computer Engineering at UNDAV. I also work as an University Teaching Assistant (JTP) at UTN FRA, teaching Programming I and III.",
       description2:
         "I am interested in Full Stack Development, Artificial Intelligence and Data Analysis. I enjoy learning new technologies, solving problems and developing software solutions, combining programming fundamentals with continuous learning.",
       info: {
@@ -232,10 +232,10 @@ export const translations = {
         },
         {
           year: "2026 - Present",
-          title: "Assistant Lecturer (JTP)",
+          title: "University Teaching Assistant (JTP)",
           place: "UTN Regional Faculty Avellaneda",
           description:
-            "Assistant lecturer for Programming I and Programming III, contributing to theoretical and practical classes in programming and full-stack web development.",
+            "University Teaching Assistant for Programming I and Programming III, contributing to theoretical and practical classes in programming and full-stack web development.",
         },
         {
           year: "2026 - Present",
