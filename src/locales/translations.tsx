@@ -176,7 +176,7 @@ export const translations = {
         experience: {
           title: "Experience",
           items: [
-            "Assistant Lecturer - UTN FRA",
+            "University Teaching Assistant (JTP) - UTN FRA",
             "Programming I and III",
           ],
         },
