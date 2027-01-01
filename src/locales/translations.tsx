@@ -67,7 +67,7 @@ export const translations = {
           description:
             "Plataforma de asistencia legal impulsada por IA, orientada a optimizar la elaboración, análisis y consulta de documentos jurídicos. Participé en el desarrollo backend, autenticación y gestión de usuarios, integración con bases de datos y fuentes legales. Desarrollada en un equipo de cuatro integrantes.",
         },
-        boardly: {
+        airvia: {
           description:
             "Aplicación web de reservas de vuelos que permite explorar opciones disponibles y gestionar reservas. Incluye un asistente impulsado por IA y una pasarela de pagos.",
         },
@@ -208,7 +208,7 @@ export const translations = {
           description:
             "AI-powered legal assistance platform designed to optimize drafting, analysis and consultation of legal documents. I contributed to backend development, authentication and user management, database integration and legal sources. Developed as part of a team of four.",
         },
-        boardly: {
+        airvia: {
           description:
             "Flight booking web application designed to let users explore available options and manage reservations. It includes an AI-powered assistant and payment gateway.",
         },

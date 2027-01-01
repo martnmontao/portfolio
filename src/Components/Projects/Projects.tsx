@@ -10,33 +10,58 @@ const projects = [
   {
     title: "Lexora",
     images: [
-      `${BASE_URL}projects/lexora-1.jpeg`,
-      `${BASE_URL}projects/lexora-2.jpeg`,
-      `${BASE_URL}projects/lexora-3.jpeg`,
-      `${BASE_URL}projects/lexora-4.jpeg`,
-      `${BASE_URL}projects/lexora-5.jpeg`,
+      `${BASE_URL}projects/lexora/lexora-1.jpeg`,
+      `${BASE_URL}projects/lexora/lexora-2.jpeg`,
+      `${BASE_URL}projects/lexora/lexora-3.jpeg`,
+      `${BASE_URL}projects/lexora/lexora-4.jpeg`,
+      `${BASE_URL}projects/lexora/lexora-5.jpeg`,
     ],
     technologies: [
-      "Next.js", "React", "TypeScript", "Node.js",
-      "Tailwind CSS", "PostgreSQL", "Supabase", "TypeORM",
-      "JWT", "Groq AI", "Cloudflare R2",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Supabase",
+      "TypeORM",
+      "JWT",
+      "Groq AI",
+      "Cloudflare R2",
     ],
     github: "https://github.com/FValentino/lexora-front.git",
     demo: "https://lexora-front-drab.vercel.app/login",
     status: "development",
   },
   {
-    title: "Boardly",
-    image: `${BASE_URL}projects/boardly.png`,
-    technologies: ["React", "TypeScript", "Node.js", "AI Integration", "Stripe"],
+    title: "Airvia",
+    images: [
+      `${BASE_URL}projects/airvia/airvia-1.jpeg`,
+    ],
+    technologies: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "AI Integration",
+      "Stripe",
+    ],
     github: "https://github.com/martnmontao/prueba-prompt-pct",
     demo: null,
     status: "development",
   },
   {
     title: "FinConnect",
-    image: `${BASE_URL}projects/fintech.png`,
-    technologies: ["React", "Next.js", "TypeScript", "Supabase", "Stripe", "AI Integration"],
+    images: [
+      `${BASE_URL}projects/finconnect/finconnect-1.png`,
+    ],
+    technologies: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "Stripe",
+      "AI Integration",
+    ],
     github: "#",
     demo: null,
     status: "development",
@@ -44,7 +69,7 @@ const projects = [
 ];
 
 function Projects() {
-  const [activeLexoraImage, setActiveLexoraImage] = useState(0);
+  const [activeImages, setActiveImages] = useState<Record<string, number>>({});
   const { t } = useLanguage();
 
   return (
@@ -64,7 +89,12 @@ function Projects() {
 
         <div className="projects-list">
           {projects.map((project, index) => {
-            const translation = t.projects.items[project.title.toLowerCase() as keyof typeof t.projects.items];
+            const translation =
+              t.projects.items[
+                project.title.toLowerCase() as keyof typeof t.projects.items
+              ];
+
+            const activeImage = activeImages[project.title] ?? 0;
 
             return (
               <motion.article
@@ -76,49 +106,51 @@ function Projects() {
                 viewport={{ once: true, amount: 0.2 }}
               >
                 <div className="project-media">
-                  {project.images ? (
-                    <div className="project-gallery">
-                      <motion.img
-                        key={project.images[activeLexoraImage]}
-                        className="project-gallery-main"
-                        src={project.images[activeLexoraImage]}
-                        alt={`${project.title} - ${t.projects.image} ${activeLexoraImage + 1}`}
-                        initial={{ opacity: 0.5 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.3 }}
-                      />
+                  <div className="project-gallery">
+                    <motion.img
+                      key={project.images[activeImage]}
+                      className="project-gallery-main"
+                      src={project.images[activeImage]}
+                      alt={`${project.title} - ${t.projects.image} ${activeImage + 1}`}
+                      initial={{ opacity: 0.5 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ duration: 0.3 }}
+                    />
 
-                      <div className="project-gallery-thumbnails">
-                        {project.images.map((image, imageIndex) => (
-                          <button
-                            key={image}
-                            type="button"
-                            className={`project-gallery-thumbnail ${
-                              activeLexoraImage === imageIndex ? "selected" : ""
-                            }`}
-                            onClick={() => setActiveLexoraImage(imageIndex)}
-                            aria-label={`${t.projects.viewImage} ${imageIndex + 1} ${project.title}`}
-                            aria-pressed={activeLexoraImage === imageIndex}
-                          >
-                            <img src={image} alt="" />
-                          </button>
-                        ))}
-                      </div>
+                    <div className="project-gallery-thumbnails">
+                      {project.images.map((image, imageIndex) => (
+                        <button
+                          key={image}
+                          type="button"
+                          className={`project-gallery-thumbnail ${
+                            activeImage === imageIndex ? "selected" : ""
+                          }`}
+                          onClick={() =>
+                            setActiveImages((previous) => ({
+                              ...previous,
+                              [project.title]: imageIndex,
+                            }))
+                          }
+                          aria-label={`${t.projects.viewImage} ${imageIndex + 1} ${project.title}`}
+                          aria-pressed={activeImage === imageIndex}
+                        >
+                          <img src={image} alt="" />
+                        </button>
+                      ))}
                     </div>
-                  ) : (
-                    <img src={project.image} alt={`${t.projects.image} ${project.title}`} />
-                  )}
+                  </div>
 
                   <span className="project-number">0{index + 1}</span>
                 </div>
 
                 <div className="project-content">
                   <span className="project-status">
-                   {t.projects.status.development}
+                    {t.projects.status.development}
                   </span>
 
                   <h3>{project.title}</h3>
-                  <p>{translation.description}</p>
+
+                  <p>{translation?.description ?? ""}</p>
 
                   <ul className="project-tech">
                     {project.technologies.map((tech) => (
@@ -127,16 +159,28 @@ function Projects() {
                   </ul>
 
                   <div className="project-buttons">
-                    <a href={project.github} target="_blank" rel="noreferrer">
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
                       {t.projects.code} <span>↗</span>
                     </a>
 
                     {project.demo ? (
-                      <a href={project.demo} target="_blank" rel="noreferrer">
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
                         {t.projects.demo} <span>↗</span>
                       </a>
                     ) : (
-                      <a className="disabled" aria-disabled="true" tabIndex={-1}>
+                      <a
+                        className="disabled"
+                        aria-disabled="true"
+                        tabIndex={-1}
+                      >
                         {t.projects.demo} <span>↗</span>
                       </a>
                     )}
